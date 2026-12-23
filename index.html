@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloodborne — Atlante della Lore (Fino a Rom & Frontiera)</title>
+  <!-- Google Fonts: Cinzel (serif gotico) & Inter (sans-serif leggibile) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            abyss: '#07090e',
+            slateDeep: '#0d121c',
+            lunar: '#7fb5d5',
+            crimson: '#a81c2b',
+            gold: '#c8a96e',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #070a10;
+      --bg-secondary: #0f1522;
+      --bg-card: rgba(15, 21, 34, 0.85);
+      --accent: #7fb5d5;
+      --accent-soft: rgba(127, 181, 213, 0.14);
+      --accent-border: rgba(127, 181, 213, 0.35);
+      --accent-glow: rgba(127, 181, 213, 0.22);
+      --gold: #c8a96e;
+      --text-main: #e4e8f0;
+      --text-muted: #98a3b8;
+      --moon-orb: #d8ecff;
+      --moon-shadow: rgba(127, 181, 213, 0.45);
+    }
+
+    body.red-moon {
+      --bg-primary: #0d070a;
+      --bg-secondary: #1b0d13;
+      --bg-card: rgba(26, 12, 18, 0.88);
+      --accent: #d93848;
+      --accent-soft: rgba(217, 56, 72, 0.16);
+      --accent-border: rgba(217, 56, 72, 0.42);
+      --accent-glow: rgba(217, 56, 72, 0.28);
+      --moon-orb: #ff6b6b;
+      --moon-shadow: rgba(217, 56, 72, 0.65);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.8s ease, color 0.5s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Sfondo atmosferico gotico */
+    .bg-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 82% 14%, var(--moon-shadow) 0%, transparent 32%),
+        radial-gradient(circle at 18% 85%, rgba(200, 169, 110, 0.06) 0%, transparent 45%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      transition: background 0.8s ease;
+    }
+
+    .moon-disc {
+      position: fixed;
+      top: 4rem;
+      right: 6%;
+      width: 110px;
+      height: 110px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fff 0%, var(--moon-orb) 55%, transparent 100%);
+      box-shadow: 0 0 60px var(--moon-shadow), 0 0 120px var(--moon-shadow);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: -1;
+      transition: all 0.9s ease;
+    }
+
+    body.red-moon .moon-disc {
+      opacity: 0.42;
+      transform: scale(1.22);
+    }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(200, 169, 110, 0.18);
+      backdrop-filter: blur(8px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+    }
+
+    .theme-card:hover {
+      border-color: var(--accent-border);
+      box-shadow: 0 10px 30px -10px var(--accent-glow);
+    }
+
+    .accent-text { color: var(--accent); transition: color 0.5s ease; }
+    .accent-bg { background-color: var(--accent-soft); transition: background-color 0.5s ease; }
+    .accent-border { border-color: var(--accent-border); transition: border-color 0.5s ease; }
+
+    /* Navigazione tab attiva */
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #fff;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* Timeline verticale */
+    .timeline-line {
+      position: absolute;
+      left: 1.25rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--accent-border), rgba(200, 169, 110, 0.35), transparent);
+    }
+
+    @media (min-width: 768px) {
+      .timeline-line {
+        left: 2rem;
+      }
+    }
+
+    /* Rivelazione elementi legati alla Luna Rossa */
+    .veil-locked {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .veil-overlay {
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    body.red-moon .veil-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .veil-content {
+      filter: blur(5px);
+      user-select: none;
+      transition: filter 0.6s ease;
+    }
+
+    body.red-moon .veil-content {
+      filter: blur(0);
+      user-select: auto;
+    }
+
+    /* Flip card per Domande Aperte */
+    .flip-card {
+      perspective: 1200px;
+      min-height: 250px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Scrollbar gotica */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #07090e; }
+    ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-900/60 selection:text-white">
+  <div class="bg-atmosphere"></div>
+  <div class="moon-disc" aria-hidden="true"></div>
+
+  <!-- Header fisso -->
+  <header class="sticky top-0 z-40 border-b border-gold/20 bg-[#070a10]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Icona SVG gotica (Lanterna / Marchio del Cacciatore) -->
+        <div class="w-10 h-10 rounded-full border border-gold/40 bg-black/50 flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L14 7L12 12L10 7L12 2Z" />
+            <path d="M6 12C6 16 9 19 12 22C15 19 18 16 18 12" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white leading-tight">
+            Bloodborne <span class="text-gold font-medium text-sm hidden sm:inline">| Atlante della Lore</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400">
+            Edizione <span class="text-gold font-medium">Blind-Safe</span> — Fino a Rom &amp; Frontiera dell'Incubo
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Pulsante Glossario -->
+        <button id="openGlossaryBtn" class="px-3 py-2 rounded-lg border border-gold/35 bg-black/40 hover:bg-gold/15 text-gold text-xs sm:text-sm font-medium transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span class="hidden sm:inline">Glossario &amp; Oggetti</span>
+          <span class="sm:hidden">Glossario</span>
+        </button>
+
+        <!-- Toggle Intuizione / Luna Rossa -->
+        <button id="moonToggle" type="button" aria-pressed="false" class="px-3.5 py-2 rounded-lg border accent-border accent-bg text-white text-xs sm:text-sm font-semibold tracking-wide transition flex items-center gap-2 shadow-md">
+          <span id="moonIcon" class="text-base leading-none">👁️</span>
+          <span id="moonLabel">Intuizione: Velo Intatto</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra di navigazione tra le 5 sezioni -->
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3 pt-1 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <button data-tab="timeline" class="nav-btn active px-3.5 py-1.5 rounded-lg border border-transparent text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+          1. Cronologia
+        </button>
+        <button data-tab="map" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+          2. Mappa del Viaggio
+        </button>
+        <button data-tab="npcs" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+          3. Personaggi (NPC)
+        </button>
+        <button data-tab="certainties" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+          4. Registro Certezze
+        </button>
+        <button data-tab="questions" class="nav-btn px-3.5 py-1.5 rounded-lg border border-transparent text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+          5. Domande Aperte
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenuto principale -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Banner introduttivo -->
+    <div class="mb-8 p-4 sm:p-5 rounded-xl border border-gold/25 bg-black/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-serif text-sm sm:text-base text-gold tracking-wide">
+          «Temi il Sangue Antico.»
+        </p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+          Tutti i testi e le schede sono rigorosamente limitati alle informazioni ottenibili fino alla sconfitta di
+          <strong class="text-white">Rom, il Ragno Ottuso</strong> e alla <strong class="text-white">Frontiera dell'Incubo</strong>. Zero spoiler successivi.
+        </p>
+      </div>
+      <div class="text-xs text-slate-400 bg-white/5 border border-white/10 rounded-lg px-3 py-2 shrink-0">
+        Stato attuale: <span id="statusBadge" class="font-semibold accent-text">Notte Ordinaria (Velo di Rom)</span>
+      </div>
+    </div>
+
+    <!-- SEZIONE 1: CRONOLOGIA -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">La Via del Sangue</h2>
+          <p class="text-sm text-slate-400 mt-1">Clicca su ogni tappa per espandere dettagli, note in-game e citazioni testuali.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="expandAllTimeline" class="text-xs px-3 py-1.5 rounded-lg border border-gold/30 text-gold hover:bg-gold/10 transition">Espandi tutto</button>
+          <button id="collapseAllTimeline" class="text-xs px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/5 transition">Comprimi tutto</button>
+        </div>
+      </div>
+
+      <div class="relative pl-10 md:pl-16 space-y-5" id="timelineContainer">
+        <div class="timeline-line"></div>
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: MAPPA DEL VIAGGIO (13 TAPPE) -->
+    <section id="tab-map" class="tab-panel hidden">
+      <div class="mb-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">Mappa del Viaggio</h2>
+        <p class="text-sm text-slate-400 mt-1">Il percorso esatto seguito finora, tappa per tappa. Clicca su un luogo per aprire la scheda con note, boss, oggetti e teorie.</p>
+      </div>
+
+      <!-- Percorso visivo a nodi collegati -->
+      <div class="relative pl-10 md:pl-16 space-y-4" id="mapJourneyContainer">
+        <div class="timeline-line"></div>
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: PERSONAGGI (NPC) - SENZA FILTRI -->
+    <section id="tab-npcs" class="tab-panel hidden">
+      <div class="mb-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">Personaggi Incontrati (NPC)</h2>
+        <p class="text-sm text-slate-400 mt-1">Riepilogo pulito dei personaggi incontrati finora e dei dialoghi già avvenuti.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="npcsGrid">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+
+    <!-- SEZIONE 4: REGISTRO DELLE CERTEZZE -->
+    <section id="tab-certainties" class="tab-panel hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">Registro delle Certezze</h2>
+          <p class="text-sm text-slate-400 mt-1">Distinguiamo rigorosamente i fatti confermati dalle voci riferite e dai misteri ancora aperti.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="certaintyFilters">
+          <button data-cert="all" class="cert-filter active text-xs px-3 py-1.5 rounded-lg border accent-border accent-bg text-white transition">Tutti</button>
+          <button data-cert="Accertato" class="cert-filter text-xs px-3 py-1.5 rounded-lg border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/10 transition">Accertato</button>
+          <button data-cert="Riferito" class="cert-filter text-xs px-3 py-1.5 rounded-lg border border-amber-500/30 text-amber-300 hover:bg-amber-500/10 transition">Riferito</button>
+          <button data-cert="Non ancora chiarito" class="cert-filter text-xs px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-300 hover:bg-rose-500/10 transition">Non chiarito</button>
+        </div>
+      </div>
+
+      <div class="theme-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-gold/25 bg-black/40">
+                <th class="py-3.5 px-5 font-serif text-xs uppercase tracking-wider text-gold">Argomento</th>
+                <th class="py-3.5 px-5 font-serif text-xs uppercase tracking-wider text-gold w-44">Grado di Certezza</th>
+                <th class="py-3.5 px-5 font-serif text-xs uppercase tracking-wider text-gold">Fonte / Nota</th>
+              </tr>
+            </thead>
+            <tbody id="certaintiesBody" class="divide-y divide-white/10 text-sm">
+              <!-- Popolato da JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 5: DOMANDE APERTE -->
+    <section id="tab-questions" class="tab-panel hidden">
+      <div class="mb-6">
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">Domande Aperte</h2>
+        <p class="text-sm text-slate-400 mt-1">Clicca su una card per girarla e scoprire quali indizi hai già raccolto, senza anticipare alcuna risposta futura.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="questionsGrid">
+        <!-- Popolato da JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale per Nodi della Mappa -->
+  <div id="nodeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="theme-card rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 border border-gold/40 shadow-2xl relative">
+      <button id="closeNodeModal" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition">✕</button>
+      <span id="nodeModalBadge" class="text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-full accent-bg accent-text font-semibold"></span>
+      <h3 id="nodeModalTitle" class="font-serif text-2xl font-bold text-white mt-3 mb-2"></h3>
+      <p id="nodeModalDesc" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+      <div class="p-4 rounded-xl bg-black/45 border border-gold/20 mb-4">
+        <p class="text-xs font-serif uppercase tracking-wider text-gold mb-1.5">Punti chiave &amp; Lore locale</p>
+        <p id="nodeModalFacts" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+      </div>
+      <div id="nodeModalNoteWrap" class="hidden p-4 rounded-xl bg-amber-500/10 border border-amber-500/30">
+        <p id="nodeModalNoteTitle" class="text-xs font-serif uppercase tracking-wider text-amber-300 mb-1"></p>
+        <p id="nodeModalNoteText" class="text-xs sm:text-sm text-amber-100/90 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Glossario / Oggetti chiave -->
+  <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="theme-card rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col border border-gold/40 shadow-2xl relative overflow-hidden">
+      <div class="p-5 border-b border-gold/20 flex items-center justify-between bg-black/35">
+        <div>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Glossario &amp; Oggetti Chiave</h3>
+          <p class="text-xs text-slate-400">Descrizioni testuali raccolte fino a Rom e alla Frontiera dell'Incubo.</p>
+        </div>
+        <button id="closeGlossaryModal" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4" id="glossaryGrid">
+        <!-- Popolato da JS -->
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-16 border-t border-gold/15 py-6 text-center text-xs text-slate-500 px-4">
+    Atlante interattivo realizzato per esplorazione in blind • Nessuno spoiler successivo a <span class="text-slate-300">Rom, il Ragno Ottuso</span> e <span class="text-slate-300">Frontiera dell'Incubo</span>.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATI ESTRATTI RIGOROSAMENTE DAL PDF (BLIND SAFE)
+    // =========================================================================
+
+    const timelineData = [
+      {
+        num: 1,
+        title: 'I labirinti sotterranei e i Grandi Esseri',
+        era: 'Origini',
+        summary: 'Sotto Yharnam si trovano le antiche tombe degli dei e i labirinti di Pthumeru, dove gli studiosi scoprono un «mezzo sacro» e il Sangue Antico.',
+        details: 'I Grandi Esseri (Great Ones) non sono semplici mostri potenti, ma entità cosmiche e divine. La mente umana non riesce a comprenderle appieno e il contatto con la Verità arcana può causare follia e mutazioni. Nei Calici di Pthumeru incontriamo già belve e sangue rituale.',
+        quote: '«Frammenti dell’antica saggezza dei Grandi Esseri, creature che possono essere descritte come divinità.» — Saggezza del Grande Essere',
+        veil: false
+      },
+      {
+        num: 2,
+        title: 'Gli studi di Byrgenwerth e le Rune di Caryll',
+        era: 'Il Collegio',
+        summary: 'Il prevosto Maestro Willem guida le ricerche convinto che servano «occhi interiori». Caryll trascrive i suoni dei Grandi Esseri in rune.',
+        details: 'Willem si opponeva all’uso cieco del Sangue Antico, cercando invece di evolvere la coscienza umana. Nel frattempo, il maestro delle rune Caryll creò simboli visivi impressi nella mente all’Altare della Memoria. Le rune «Lago» e «Mare profondo» descrivono le distese d’acqua come un baluardo protettivo che custodisce il sonno della Verità arcana.',
+        quote: '«Noi pensiamo sul più basso dei piani. Abbiamo bisogno di più occhi.» — Maestro Willem',
+        veil: false
+      },
+      {
+        num: 3,
+        title: 'Il dissenso di Laurence',
+        era: 'Lo Scisma',
+        summary: 'Laurence si separò da Byrgenwerth: il suo dissenso riguardava l’uso del Sangue Antico, e il suo adagio è stato poi tramandato dai vicari della Chiesa.',
+        details: 'Willem lo ammonì con il celebre adagio «Temi il Sangue Antico». Questo monito è stato poi ereditato dai vicari della Chiesa della Cura attraverso il Ciondolo d’Oro.',
+        quote: '«Erede del rituale del sangue, dispensatore della trasfusione. Poni la mano sul sacro velo dell’altare e incidi l’adagio del Maestro Laurence nella tua carne.» — Nota nella Torre dell’Officina',
+        veil: false
+      },
+      {
+        num: 4,
+        title: 'La Chiesa della Cura, i cacciatori e il mercurio',
+        era: 'L’Età delle Trasfusioni',
+        summary: 'La Chiesa della Cura diffonde le trasfusioni di sangue curativo, mentre esplode il Flagello delle Belve e nascono le cacce notturne guidate da Ludwig.',
+        details: 'Per ferire le belve servono proiettili di mercurio uniti al sangue del cacciatore e Pietre del sangue incastonate nelle armi. Ludwig fu il primo dei cacciatori pubblici della Chiesa. Un dettaglio inquietante: più alto è il grado dei chierici e più profonda la loro fede nel sangue, più terribile è la belva in cui finiscono per mutare (come il Chierico Belva e il Vicario Amelia).',
+        quote: '«I normali proiettili non hanno effetto sulle belve: devono essere impiegati i proiettili di mercurio, uniti al sangue di chi impugna l’arma.»',
+        veil: false
+      },
+      {
+        num: 5,
+        title: 'Il disastro di Vecchia Yharnam',
+        era: 'La Tragedia',
+        summary: 'L’epidemia di Sangue Cinereo porta all’uso massiccio del sangue curativo, scatenando il Flagello. Vecchia Yharnam viene bruciata e isolata.',
+        details: 'Djura rinnega il suo ruolo di cacciatore dopo l’incendio, comprendendo che le belve erano esseri umani trasformati e decidendo di proteggerle dalla sua torre.',
+        quote: '«Quando la luna rossa pende bassa, le belve dominano le strade. Non ci resta altra scelta che ridurre tutto in cenere?» — Nota a Vecchia Yharnam',
+        veil: false
+      },
+      {
+        num: 6,
+        title: 'La vicenda di Cainhurst',
+        era: 'Riferito da Alfred',
+        badge: 'Riferito da Alfred',
+        summary: 'Secondo il racconto di Alfred, uno studioso traditore portò sangue proibito da Byrgenwerth al castello di Cainhurst, dando vita ai Vilesangue.',
+        details: 'Non avendo ancora esplorato a fondo il castello, questa versione riflette interamente l’ideologia della Chiesa. Alfred racconta che il Martire Logarius guidò i Giustizieri a Cainhurst per annientare i Vilesangue e vi rimase come una «benedetta ancora» per proteggere il mondo.',
+        quote: 'Versione tramandata da Alfred, protetto del Martire Logarius.',
+        veil: false
+      },
+      {
+        num: 7,
+        title: 'La Luna Pallida e il Sogno del Cacciatore',
+        era: 'L’Inizio della Caccia',
+        summary: 'Il protagonista giunge a Yharnam cercando il «Sangue Pallido». Dopo la trasfusione, viene legato al Sogno del Cacciatore con Gehrman e l’Automa.',
+        details: 'Sotto Cathedral Ward si trova l’Officina abbandonata, identica al Sogno ma polverosa nel mondo reale, dove si trovano l’Osso del Vecchio Cacciatore e il primo Terzo Cordone Ombelicale. La descrizione del Cordone svela che la reliquia ha precipitato l’incontro con la luna pallida, concependo il Sogno. Colpisce il contrasto tra l’aspetto sereno del Sogno e la nota che lo definisce «terribile».',
+        quote: '«Ogni Grande Essere perde il proprio figlio e poi brama un sostituto. Il Terzo Cordone Ombelicale ha precipitato l’incontro con la luna pallida...»',
+        veil: false
+      },
+      {
+        num: 8,
+        title: 'La Prigione Ipogea e la Frontiera dell’Incubo',
+        era: 'Primi Incubi',
+        summary: 'Catturati dagli Scorticatori, scopriamo la Prigione Ipogea e Paarl. Poi, grazie alla Tonsilla di pietra di Patches, raggiungiamo l’Aula Magna e la Frontiera dell’Incubo.',
+        details: 'Nella Prigione Ipogea notiamo statue inquietanti e note su rituali segreti e un «neonato». Nella Frontiera dell’Incubo, tra alberi maestri di navi naufragate nella nebbia, sconfiggiamo Amygdala ottenendo il Calice di Loran cadente.',
+        quote: '«I rituali da incubo bramano un neonato. Trovane uno e metti a tacere il suo straziante pianto.» — Nota nella Prigione Ipogea',
+        veil: false
+      },
+      {
+        num: 9,
+        title: 'Byrgenwerth, la Runa Occhio di Willem e la Luna Rossa',
+        era: 'Luna Rossa (Velo Caduto)',
+        summary: 'Uccidendo Maestro Willem otteniamo la Runa Occhio (Eye). Sconfiggendo Rom, il Ragno Ottuso, nel lago, il velo cade e appaiono una donna dal ventre insanguinato, il pianto di un neonato e la Luna Rossa.',
+        details: 'Dopo la sconfitta di Rom, il velo si dissolve: vediamo una donna dal ventre insanguinato, si sente il pianto di un neonato e nel cielo si manifesta la Luna Rossa (non è ancora chiaro se fosse già lì celata o se sia apparsa in quel momento). Le creature Amygdala diventano visibili sugli edifici. Tornando poi alla Clinica di Iosefka otteniamo il 2° Terzo Cordone Ombelicale.',
+        quote: 'Runa Occhio (Eye): «Una runa di Caryll che trascrive suoni disumani... simboleggia "Occhio", una trascrizione della percezione più profonda dei Grandi Esseri, che aumenta la scoperta di oggetti.»',
+        veil: true
+      }
+    ];
+
+    // Nuova Mappa del Viaggio nell'esatto ordine di visita del giocatore
+    const journeySteps = [
+      {
+        step: 1,
+        badge: 'Inizio',
+        title: 'Clinica di Iosefka (Risveglio)',
+        desc: 'Prima trasfusione, nota «Cerca il Sangue Pallido per trascendere la caccia», primo incontro con il lupo e accesso al Sogno del Cacciatore.',
+        facts: 'Il protagonista è uno straniero giunto a Yharnam in cerca del misterioso «Sangue Pallido». Dopo la trasfusione e il primo scontro, viene legato al Sogno del Cacciatore.'
+      },
+      {
+        step: 2,
+        badge: 'Yharnam',
+        title: 'Yharnam Centrale',
+        desc: 'Gilbert alla finestra, le prime cacce notturne, Padre Gascoigne alla Tomba di Oedon e il Chierico Belva sul Grande Ponte.',
+        facts: 'Gilbert ci indirizza alla Chiesa della Cura. Padre Gascoigne (marito di Viola e padre di due figlie) soccombe al Flagello davanti a noi. Sconfiggendo il Chierico Belva otteniamo lo Stemma da cacciatore con spada, che cita Ludwig come primo cacciatore della Chiesa.'
+      },
+      {
+        step: 3,
+        badge: 'Chiesa',
+        title: 'Cathedral Ward (1ª parte), Torre & Officina Abbandonata',
+        desc: 'Cappella di Oedon (Abitante della Cappella e rifugiati), torre della Chiesa e caduta lungo le travi fino all’Officina Abbandonata.',
+        facts: 'L’Officina Abbandonata è identica al Sogno del Cacciatore, ma polverosa nel mondo reale e con un Automa inanimato. Qui si trovano l’Osso del Vecchio Cacciatore e il 1° Terzo Cordone Ombelicale, che cita l’incontro con la luna pallida.'
+      },
+      {
+        step: 4,
+        badge: 'Rovine',
+        title: 'Vecchia Yharnam & Uccisione di Djura',
+        desc: 'Rovine bruciate dal Sangue Cinereo, Belva Assetata di Sangue (primo Calice di Pthumeru) e uccisione di Djura sulla torre.',
+        facts: 'La descrizione dell’Antidoto conferma che il Sangue Cinereo innescò il Flagello delle Belve nel quartiere. Djura aveva rinnegato la caccia per proteggere le belve rimaste.',
+        noteTitle: 'Domanda aperta — E se...?',
+        noteText: 'Cosa sarebbe successo entrando a Vecchia Yharnam dal retro (da dove si affronta Paarl), aggirando Djura invece di affrontarlo sulla torre? Domanda lasciata aperta per il NG+.'
+      },
+      {
+        step: 5,
+        badge: 'Grande Cattedrale',
+        title: 'Cathedral Ward (Completamento)',
+        desc: 'Scontro con il Vicario Amelia, ottenimento del Ciondolo d’Oro e nota «Il cielo e il cosmo sono una cosa sola».',
+        facts: 'Amelia prega davanti all’altare prima di trasformarsi in una gigantesca belva. Il Ciondolo d’Oro funge da parola d’ordine per il cancello verso Byrgenwerth e ricorda il monito di Willem.',
+        noteTitle: 'Teoria del giocatore — Il teschio sull’altare',
+        noteText: 'Toccando il teschio sull’altare si vede il ricordo di Willem e Laurence («Temi il Sangue Antico»). La teoria è che il teschio appartenga a Laurence, ma resta il dettaglio strano e inquietante: dal teschio sembra sgorgare ancora sangue o energia viva.'
+      },
+      {
+        step: 6,
+        badge: 'Prigione',
+        title: 'Prigione Ipogea (Yahar’gul — 1ª visita)',
+        desc: 'Catturato dagli Scorticatori, celle dei prigionieri, prime strane visioni, inquietanti statue, canto corale opprimente e Paarl, la Belva Oscura.',
+        facts: 'Le note accennano a rituali segreti e a un «neonato». Nella parte inferiore si affronta Paarl, la Belva Oscura, che ricollega al retro di Vecchia Yharnam.'
+      },
+      {
+        step: 7,
+        badge: 'Borgo',
+        title: 'Hemwick Charnel Lane',
+        desc: 'Borgo cimiteriale, raccolta di bulbi oculari, Streghe di Hemwick, Attrezzo dell’officina per rune e runa Lago.',
+        facts: 'Le Streghe si adornano di decine di occhi cuciti sugli abiti. Sconfiggendole si sblocca l’uso delle Rune di Caryll nel Sogno. Lungo il dirupo vicino al lago si trova la runa Lago.'
+      },
+      {
+        step: 8,
+        badge: 'Foresta',
+        title: 'Boschi Proibiti',
+        desc: 'Passaggio sigillato dalla parola d’ordine, trappole, tracce di esperimenti, servitori di Willem (Dores e il guardiano) e le tre Ombre di Yharnam.',
+        facts: 'L’Abito da Guardaboschi rivela che Dores e il guardiano del cancello erano servitori di Willem impazziti nei labirinti. Da una grotta nascosta si raggiunge il retro della Clinica di Iosefka.'
+      },
+      {
+        step: 9,
+        badge: 'Incubo',
+        title: 'Frontiera dell’Incubo',
+        desc: 'Raggiunta tramite la Tonsilla di pietra di Patches il Ragno e l’Edificio Aula Magna (ex ala di Byrgenwerth). Landa nebbiosa e avvelenata.',
+        facts: 'Osservando oltre le scogliere si vedono alberi maestri di navi naufragate nella nebbia. Qui sconfiggiamo Amygdala ottenendo il Calice di Loran cadente.'
+      },
+      {
+        step: 10,
+        badge: 'Byrgenwerth',
+        title: 'Byrgenwerth & Rom',
+        desc: 'Note sul ragno e sulla luna rossa, uccisione di Maestro Willem (drop Runa Occhio) e sconfitta di Rom nel lago lunare.',
+        facts: 'Uccidendo Maestro Willem si ottiene la Runa Occhio (Eye), che aumenta la scoperta di oggetti. Sconfitto Rom, il velo cade: vediamo una donna dal ventre insanguinato, il pianto di un neonato e la Luna Rossa (non è ancora chiaro se fosse già lì celata o se sia apparsa in quel momento).'
+      },
+      {
+        step: 11,
+        badge: 'Post-Rom',
+        title: 'Presentazione di Yahar’gul (Villaggio Invisibile)',
+        desc: 'Ritorno al Villaggio Invisibile svelato dopo la caduta del velo di Rom, con l’atmosfera cambiata.',
+        facts: 'Con la caduta del velo le Amygdala diventano visibili aggrappate agli edifici di Cathedral Ward e Yahar’gul.'
+      },
+      {
+        step: 12,
+        badge: 'Ritorno',
+        title: 'Ritorno alla Clinica di Iosefka',
+        desc: 'Accesso dal retro (Boschi Proibiti), incontro con strane creature e 2° Terzo Cordone Ombelicale.',
+        facts: 'Restano aperte due ipotesi: o Iosefka stava conducendo esperimenti su queste strane creature, oppure erano esseri umani e... Il 2° Cordone conferma che Willem cercava il Cordone per rivestire il proprio cervello di occhi.'
+      },
+      {
+        step: 13,
+        badge: 'Castello',
+        title: 'Inizio Castello di Cainhurst',
+        desc: 'Arrivo al castello innevato, per ora noto solo attraverso il racconto di Alfred.',
+        facts: 'Secondo Alfred, uno studioso traditore portò qui sangue proibito da Byrgenwerth dando origine ai Vilesangue, combattuti dal Martire Logarius e dai Giustizieri.'
+      }
+    ];
+
+    const npcsData = [
+      {
+        name: 'Gehrman',
+        role: 'Custode del Sogno',
+        location: 'Sogno del Cacciatore',
+        desc: 'Anziano su sedia a rotelle che accoglie e guida il cacciatore nel Sogno. Dialogo chiave: «Questo è il Sogno del Cacciatore. Una dimora quieta... e tu sei solo un altro cacciatore.»'
+      },
+      {
+        name: 'L’Automa (The Doll)',
+        role: 'Guardiana del Sogno',
+        location: 'Sogno del Cacciatore',
+        desc: 'Incana gli Echi del Sangue per rafforzare il cacciatore. Dialogo chiave: «Spero che il Sogno ti sia d’aiuto... anche se questo posto non è che un riflesso.»'
+      },
+      {
+        name: 'Eileen la Corva',
+        role: 'Cacciatrice di Cacciatori',
+        location: 'Yharnam Centrale / Tomba di Oedon',
+        desc: 'Il suo compito è eliminare i cacciatori che hanno perso la ragione a causa del sangue, come accaduto a Henryk presso la Tomba di Oedon, dove abbiamo combattuto al suo fianco.'
+      },
+      {
+        name: 'Alfred',
+        role: 'Cacciatore di Vilesangue',
+        location: 'Cathedral Ward',
+        desc: 'Protetto del Martire Logarius. Ci ha narrato la versione della Chiesa sul tradimento a Byrgenwerth, la nascita dei Vilesangue di Cainhurst e la spedizione dei Giustizieri.'
+      },
+      {
+        name: 'Djura',
+        role: 'Ex Cacciatore',
+        location: 'Torre di Vecchia Yharnam',
+        desc: 'Ritiratosi tra le rovine bruciate per difendere le belve del quartiere, avendo compreso che si tratta di esseri umani trasformati. In questa run è stato ucciso sulla torre.'
+      },
+      {
+        name: 'Iosefka',
+        role: 'Clinica',
+        location: 'Clinica di Iosefka',
+        desc: 'Offre rifugio ai sopravvissuti dietro una porta chiusa. Al ritorno dal retro restano due ipotesi aperte: esperimenti sulle creature o esseri umani trasformati.'
+      },
+      {
+        name: 'Maestro Willem',
+        role: 'Prevosto di Byrgenwerth',
+        location: 'Terrazza di Byrgenwerth',
+        desc: 'Dedicò la sua ricerca agli «occhi interiori» e al Terzo Cordone Ombelicale. Ormai immobile, indicava silenziosamente il lago lunare. Uccidendolo si ottiene la Runa Occhio (Eye).'
+      },
+      {
+        name: 'Patches il Ragno',
+        role: 'Viaggiatore dell’Incubo',
+        location: 'Edificio Aula Magna',
+        desc: 'Creatura con testa umana e corpo da ragno che ci dona la Tonsilla di pietra. Venera Amygdala come una divinità e attira i viaggiatori nella Frontiera dell’Incubo.'
+      }
+    ];
+
+    const certaintiesData = [
+      { topic: 'Byrgenwerth ha scoperto un «mezzo sacro» e il Sangue Antico nei labirinti', level: 'Accertato', source: 'Dialoghi di Alfred e note' },
+      { topic: 'Le belve sono esseri umani trasformati', level: 'Accertato', source: 'Eventi di Yharnam, chierici e Vecchia Yharnam' },
+      { topic: 'Caryll trascrisse i suoni dei Grandi Esseri in rune; il mercurio nel sangue ferisce le belve', level: 'Accertato', source: 'Attrezzo per rune e Proiettili di mercurio' },
+      { topic: 'Willem cercava occhi interiori, il Terzo Cordone e possedeva la Runa Occhio (Eye)', level: 'Accertato', source: 'Saggezza G.E., Cordone Iosefka e drop Willem' },
+      { topic: 'Ludwig fu il primo cacciatore della Chiesa; i chierici divengono le belve peggiori', level: 'Accertato', source: 'Stemma da cacciatore con spada' },
+      { topic: 'Il Sangue Cinereo innescò il Flagello a Vecchia Yharnam', level: 'Accertato', source: 'Descrizione Antidoto' },
+      { topic: 'Il Terzo Cordone dell’Officina ha concepito il Sogno tramite la luna pallida', level: 'Accertato', source: 'Descrizione Cordone dell’Officina' },
+      { topic: 'Dores e il guardiano del cancello erano servitori di Willem impazziti nei labirinti', level: 'Accertato', source: 'Abito da Guardaboschi' },
+      { topic: 'La vicenda dei Vilesangue e di Logarius a Cainhurst', level: 'Riferito', source: 'Solo racconto di Alfred' },
+      { topic: 'La natura e l’origine di Rom', level: 'Non ancora chiarito', source: 'Sappiamo del velo, non della sua origine' },
+      { topic: 'Le Amygdala sugli edifici', level: 'Non ancora chiarito', source: 'Già lì celate o apparse dopo Rom?' },
+      { topic: 'La donna nella Clinica di Iosefka, la donna dal ventre insanguinato e il pianto del neonato', level: 'Non ancora chiarito', source: 'Ipotesi aperte e visione post-Rom' },
+      { topic: 'Le Ombre di Yharnam e le navi naufragate nella Frontiera dell’Incubo', level: 'Non ancora chiarito', source: 'Indizi visivi ancora senza spiegazione' }
+    ];
+
+    const questionsData = [
+      {
+        tag: 'Calici & Storia',
+        q: 'Le belve nei Labirinti dei Calici e il caso di Loran',
+        hint: 'Se le trasfusioni sembrano essere la pratica distintiva di Yharnam, perché nei sotterranei di Pthumeru incontriamo già belve e sangue rituale? E quando è caduta l’antica terra di Loran?'
+      },
+      {
+        tag: 'Byrgenwerth & Luna',
+        q: 'Il ruolo di Rom e la Luna Rossa',
+        hint: 'Cosa faceva esattamente Rom nel lago di Byrgenwerth? E la Luna Rossa che vediamo ora era già lì celata dal velo, oppure è apparsa solo dopo la sua morte?'
+      },
+      {
+        tag: 'Cosmo & Percezione',
+        q: 'Le Amygdala sugli edifici: già lì o comparse dopo Rom?',
+        hint: 'Quelle gigantesche creature aggrappate alle cattedrali erano già presenti fin dall’inizio e celate alla vista ordinaria, oppure si sono manifestate solo dopo la morte di Rom?'
+      },
+      {
+        tag: 'Clinica di Iosefka',
+        q: 'Che fine hanno fatto le persone mandate alla Clinica di Iosefka?',
+        hint: 'Avevano promesso rifugio ai sopravvissuti: o Iosefka stava facendo esperimenti su queste strane creature, oppure erano esseri umani e...'
+      },
+      {
+        tag: 'Grande Cattedrale',
+        q: 'Il teschio sull’altare della Grande Cattedrale',
+        hint: 'Toccandolo si vede il ricordo di Willem e Laurence: è davvero il teschio di Laurence? E perché dal teschio sembra sgorgare ancora sangue o energia viva?'
+      },
+      {
+        tag: 'Vecchia Yharnam',
+        q: 'E se fossimo entrati a Vecchia Yharnam dal retro (Paarl)?',
+        hint: 'Aggirando Djura invece di ucciderlo sulla torre, cosa sarebbe successo entrando dal retro senza fargli male alle belve?'
+      },
+      {
+        tag: 'Incubo',
+        q: 'Le navi naufragate nella Frontiera dell’Incubo',
+        hint: 'Osservando oltre le scogliere della Frontiera si distinguono gli alberi maestri di numerose navi naufragate. A chi appartengono e cosa si cela sotto la foschia?'
+      }
+    ];
+
+    const glossaryData = [
+      {
+        name: 'Runa Occhio (Eye)',
+        type: 'Runa di Caryll (Maestro Willem)',
+        text: '«Una runa di Caryll che trascrive suoni disumani... simboleggia "Occhio", una trascrizione della percezione più profonda dei Grandi Esseri, che aumenta la scoperta di oggetti.»'
+      },
+      {
+        name: 'Osso del Vecchio Cacciatore',
+        type: 'Reliquia (Officina Abbandonata)',
+        text: 'Ritrovato nell’Officina Abbandonata nel mondo reale, richiama la memoria dei primi cacciatori legati all’antica Officina.'
+      },
+      {
+        name: 'Rune Lago e Mare profondo',
+        type: 'Rune di Caryll',
+        text: 'Trascrizioni dei suoni inumani dei Grandi Esseri. Definiscono le distese d’acqua «un baluardo e un augure della straordinaria verità», legando l’acqua al sonno e alla protezione dalla follia.'
+      },
+      {
+        name: 'Conoscenza del folle',
+        type: 'Intuizione (Insight)',
+        text: 'Primo oggetto che nomina i Grandi Esseri: «Il teschio di un folle, toccato dalla saggezza dei Grandi Esseri. Entrare in contatto con le conoscenze straordinarie è una benedizione: anche se conduce alla follia...»'
+      },
+      {
+        name: 'Saggezza del Grande Essere',
+        type: 'Intuizione (Insight)',
+        text: '«Frammenti dell’antica saggezza dei Grandi Esseri, creature che possono essere descritte come divinità.» Riporta la frase di Willem: «Abbiamo bisogno di più occhi.»'
+      },
+      {
+        name: 'Terzo Cordone Ombelicale',
+        type: 'Reliquia (Officina / Iosefka)',
+        text: 'Noto anche come Cordone dell’Occhio. «Ogni Grande Essere perde il proprio figlio e poi brama un sostituto.» Quello dell’Officina ha concepito il Sogno tramite la luna pallida; Willem lo cercava per rivestire il cervello di occhi.'
+      },
+      {
+        name: 'Ciondolo d’Oro',
+        type: 'Oggetto Chiave (Amelia)',
+        text: 'Trasmesso dai vicari a capo della Chiesa della Cura per ricordare il proverbio ammonitore di Willem («Temi il Sangue Antico»). Funge da parola d’ordine per il cancello verso Byrgenwerth.'
+      },
+      {
+        name: 'Proiettili di mercurio',
+        type: 'Equipaggiamento Cacciatore',
+        text: '«I normali proiettili non hanno effetto sulle belve: devono essere impiegati i proiettili di mercurio, uniti al sangue di chi impugna l’arma.»'
+      },
+      {
+        name: 'Tonsilla di pietra',
+        type: 'Oggetto Chiave (Patches)',
+        text: 'Una roccia deforme con un reticolo descritta come dotata di una strana forza gravitazionale. Consegnata da Patches il Ragno, permette di essere trasportati all’Edificio Aula Magna.'
+      },
+      {
+        name: 'Calice di Loran cadente',
+        type: 'Calice (Amygdala)',
+        text: 'Ottenuto sconfiggendo Amygdala nella Frontiera dell’Incubo. Rivela che Loran era una terra tragica divorata dalle sabbie e colpita dallo stesso Flagello delle Belve di Yharnam.'
+      },
+      {
+        name: 'Osso del Vecchio Cacciatore',
+        type: 'Ritrovamento (Officina Abbandonata)',
+        text: 'Trovato nell’Officina Abbandonata sotto Cathedral Ward, l’equivalente reale e polveroso del Sogno del Cacciatore.'
+      }
+    ];
+
+    // =========================================================================
+    // RENDERING DINAMICO
+    // =========================================================================
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      const itemsHtml = timelineData.map((item, idx) => {
+        const veilClass = item.veil ? 'veil-locked' : '';
+        const veilOverlay = item.veil
+          ? `<div class="veil-overlay absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#070a10]/80 backdrop-blur-sm rounded-2xl p-4 text-center">
+               <span class="text-2xl mb-1">👁️</span>
+               <p class="font-serif text-sm text-gold font-semibold">Velo di Rom ancora intatto</p>
+               <p class="text-xs text-slate-300 mt-1">Attiva il toggle <strong>Intuizione / Luna Rossa</strong> in alto per svelare la caduta del velo.</p>
+             </div>`
+          : '';
+
+        const badgeHtml = item.badge
+          ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 font-medium">${item.badge}</span>`
+          : '';
+
+        return `
+          <div class="relative ${veilClass}">
+            ${veilOverlay}
+            <!-- Pallino sulla linea -->
+            <div class="absolute -left-10 md:-left-16 top-5 w-7 h-7 md:w-8 md:h-8 rounded-full border accent-border bg-[#070a10] flex items-center justify-center font-serif text-xs font-bold accent-text shadow-md">
+              ${item.num}
+            </div>
+            <div class="theme-card rounded-2xl overflow-hidden ${item.veil ? 'veil-content' : ''}">
+              <button type="button" data-idx="${idx}" class="timeline-toggle w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-white/[0.02] transition">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <span class="text-[11px] uppercase tracking-widest accent-text font-semibold">${item.era}</span>
+                    ${badgeHtml}
+                  </div>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-white">${item.title}</h3>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-1">${item.summary}</p>
+                </div>
+                <span class="chevron text-slate-400 text-lg shrink-0 transition-transform duration-300">▾</span>
+              </button>
+              <div class="timeline-body hidden px-4 sm:px-5 pb-5 pt-1 border-t border-white/10 space-y-3">
+                <p class="text-sm text-slate-200 leading-relaxed">${item.details}</p>
+                <blockquote class="p-3.5 rounded-xl bg-black/45 border-l-2 border-gold text-xs sm:text-sm text-gold/90 italic">
+                  ${item.quote}
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `<div class="timeline-line"></div>` + itemsHtml;
+
+      document.querySelectorAll('.timeline-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const chevron = btn.querySelector('.chevron');
+          body.classList.toggle('hidden');
+          chevron.style.transform = body.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+      });
+    }
+
+    function renderMapNodes() {
+      const container = document.getElementById('mapJourneyContainer');
+      const stepsHtml = journeySteps.map((node, idx) => `
+        <div class="relative">
+          <div class="absolute -left-10 md:-left-16 top-4 w-7 h-7 md:w-8 md:h-8 rounded-full border accent-border bg-[#070a10] flex items-center justify-center font-serif text-xs font-bold accent-text shadow-md">
+            ${node.step}
+          </div>
+          <button type="button" data-step="${idx}" class="node-trigger w-full text-left theme-card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group">
+            <div>
+              <span class="text-[10px] uppercase tracking-widest accent-text font-semibold">${node.badge}</span>
+              <h4 class="font-serif text-base sm:text-lg font-bold text-white mt-0.5 group-hover:text-gold transition">${node.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1">${node.desc}</p>
+            </div>
+            <span class="text-xs text-gold font-medium shrink-0">Apri scheda →</span>
+          </button>
+        </div>
+      `).join('');
+
+      container.innerHTML = `<div class="timeline-line"></div>` + stepsHtml;
+      bindNodeTriggers();
+    }
+
+    function bindNodeTriggers() {
+      const modal = document.getElementById('nodeModal');
+      document.querySelectorAll('.node-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const node = journeySteps[Number(btn.dataset.step)];
+          if (!node) return;
+          document.getElementById('nodeModalBadge').textContent = `Tappa ${node.step} • ${node.badge}`;
+          document.getElementById('nodeModalTitle').textContent = node.title;
+          document.getElementById('nodeModalDesc').textContent = node.desc;
+          document.getElementById('nodeModalFacts').textContent = node.facts;
+          const noteWrap = document.getElementById('nodeModalNoteWrap');
+          if (node.noteTitle && node.noteText) {
+            document.getElementById('nodeModalNoteTitle').textContent = node.noteTitle;
+            document.getElementById('nodeModalNoteText').textContent = node.noteText;
+            noteWrap.classList.remove('hidden');
+          } else {
+            noteWrap.classList.add('hidden');
+          }
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        });
+      });
+    }
+
+    function renderNPCs() {
+      const grid = document.getElementById('npcsGrid');
+      grid.innerHTML = npcsData.map(npc => `
+        <article class="theme-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full accent-bg accent-text font-semibold">${npc.role}</span>
+              <span class="text-[11px] text-slate-400 text-right">${npc.location}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-white mb-2">${npc.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${npc.desc}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCertainties(filter = 'all') {
+      const body = document.getElementById('certaintiesBody');
+      const filtered = filter === 'all' ? certaintiesData : certaintiesData.filter(c => c.level === filter);
+      body.innerHTML = filtered.map(row => {
+        let badgeStyle = 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300';
+        if (row.level === 'Riferito') badgeStyle = 'bg-amber-500/15 border-amber-500/35 text-amber-300';
+        if (row.level === 'Non ancora chiarito') badgeStyle = 'bg-rose-500/15 border-rose-500/35 text-rose-300';
+        return `
+          <tr class="hover:bg-white/[0.02] transition">
+            <td class="py-3.5 px-5 text-slate-200">${row.topic}</td>
+            <td class="py-3.5 px-5">
+              <span class="inline-block text-[11px] px-2.5 py-0.5 rounded-full border font-medium whitespace-nowrap ${badgeStyle}">${row.level}</span>
+            </td>
+            <td class="py-3.5 px-5 text-xs text-slate-400">${row.source}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderQuestions() {
+      const grid = document.getElementById('questionsGrid');
+      grid.innerHTML = questionsData.map(item => `
+        <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front theme-card rounded-2xl p-6 flex flex-col justify-between border border-gold/25">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">${item.tag}</span>
+                <h3 class="font-serif text-lg font-bold text-white mt-2 leading-snug">${item.q}</h3>
+              </div>
+              <div class="text-xs accent-text font-medium flex items-center justify-between pt-4 border-t border-white/10">
+                <span>Clicca per riflettere</span>
+                <span>↻</span>
+              </div>
+            </div>
+            <div class="flip-back theme-card rounded-2xl p-6 flex flex-col justify-between border accent-border bg-[#0b101b]">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest accent-text font-semibold">Indizio Blind-Safe</span>
+                <p class="text-xs sm:text-sm text-slate-200 mt-2.5 leading-relaxed">${item.hint}</p>
+              </div>
+              <div class="text-[11px] text-slate-400 pt-3 border-t border-white/10">
+                Clicca per tornare alla domanda
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGlossary() {
+      const grid = document.getElementById('glossaryGrid');
+      grid.innerHTML = glossaryData.map(g => `
+        <div class="p-4 rounded-xl bg-black/40 border border-gold/20">
+          <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">${g.type}</span>
+          <h4 class="font-serif text-base font-bold text-white mt-1 mb-1.5">${g.name}</h4>
+          <p class="text-xs text-slate-300 leading-relaxed">${g.text}</p>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // INTERAZIONI & NAVIGAZIONE
+    // =========================================================================
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTimeline();
+      renderMapNodes();
+      renderNPCs();
+      renderCertainties();
+      renderQuestions();
+      renderGlossary();
+
+      // Switch Tab
+      const navBtns = document.querySelectorAll('.nav-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          navBtns.forEach(b => b.classList.remove('active'));
+          panels.forEach(p => p.classList.add('hidden'));
+          btn.classList.add('active');
+          document.getElementById(`tab-${btn.dataset.tab}`).classList.remove('hidden');
+        });
+      });
+
+      // Toggle Intuizione / Luna Rossa
+      const moonToggle = document.getElementById('moonToggle');
+      const moonLabel = document.getElementById('moonLabel');
+      const moonIcon = document.getElementById('moonIcon');
+      const statusBadge = document.getElementById('statusBadge');
+
+      moonToggle.addEventListener('click', () => {
+        const isRed = document.body.classList.toggle('red-moon');
+        moonToggle.setAttribute('aria-pressed', String(isRed));
+        if (isRed) {
+          moonLabel.textContent = 'Luna Rossa: Velo Caduto';
+          moonIcon.textContent = '🌕';
+          statusBadge.textContent = 'Luna Rossa (Velo Caduto — Amygdala visibili)';
+        } else {
+          moonLabel.textContent = 'Intuizione: Velo Intatto';
+          moonIcon.textContent = '👁️';
+          statusBadge.textContent = 'Notte Ordinaria (Velo di Rom)';
+        }
+      });
+
+      // Espandi / Comprimi Timeline
+      document.getElementById('expandAllTimeline').addEventListener('click', () => {
+        document.querySelectorAll('.timeline-body').forEach(el => el.classList.remove('hidden'));
+        document.querySelectorAll('.timeline-toggle .chevron').forEach(c => c.style.transform = 'rotate(180deg)');
+      });
+      document.getElementById('collapseAllTimeline').addEventListener('click', () => {
+        document.querySelectorAll('.timeline-body').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.timeline-toggle .chevron').forEach(c => c.style.transform = 'rotate(0deg)');
+      });
+
+      // Filtri Certezze
+      document.querySelectorAll('.cert-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cert-filter').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderCertainties(btn.dataset.cert);
+        });
+      });
+
+      // Modale Nodi
+      const nodeModal = document.getElementById('nodeModal');
+      document.getElementById('closeNodeModal').addEventListener('click', () => {
+        nodeModal.classList.add('hidden');
+        nodeModal.classList.remove('flex');
+      });
+      nodeModal.addEventListener('click', (e) => {
+        if (e.target === nodeModal) {
+          nodeModal.classList.add('hidden');
+          nodeModal.classList.remove('flex');
+        }
+      });
+
+      // Modale Glossario
+      const glossaryModal = document.getElementById('glossaryModal');
+      document.getElementById('openGlossaryBtn').addEventListener('click', () => {
+        glossaryModal.classList.remove('hidden');
+        glossaryModal.classList.add('flex');
+      });
+      document.getElementById('closeGlossaryModal').addEventListener('click', () => {
+        glossaryModal.classList.add('hidden');
+        glossaryModal.classList.remove('flex');
+      });
+      glossaryModal.addEventListener('click', (e) => {
+        if (e.target === glossaryModal) {
+          glossaryModal.classList.add('hidden');
+          glossaryModal.classList.remove('flex');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
