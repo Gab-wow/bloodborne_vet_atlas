@@ -100,8 +100,38 @@
     }
 
     body.red-moon .moon-disc {
-      opacity: 0.42;
+      width: 156px;
+      height: 156px;
+      opacity: 0.88;
       transform: scale(1.22);
+      background:
+        radial-gradient(circle at 30% 34%, rgba(255, 224, 214, 0.24) 0 5%, transparent 6%),
+        radial-gradient(circle at 68% 60%, rgba(63, 5, 15, 0.23) 0 8%, transparent 9%),
+        radial-gradient(circle at 42% 72%, rgba(75, 4, 17, 0.2) 0 4%, transparent 5%),
+        radial-gradient(circle at 35% 32%, #ffd8cf 0%, #ed5660 24%, #bd1e32 57%, #68101e 82%, #310910 100%);
+      box-shadow: 0 0 48px rgba(217, 56, 72, 0.8), 0 0 105px rgba(217, 56, 72, 0.56), 0 0 170px rgba(125, 12, 31, 0.34);
+    }
+
+
+    .amygdala-shadow {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center 32%;
+      opacity: 0;
+      filter: blur(3px) grayscale(1);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: -1;
+      transform: scale(1.02);
+      transition: opacity 1.2s ease, transform 1.4s ease;
+    }
+
+    body.red-moon .amygdala-shadow {
+      opacity: 0.14;
+      transform: scale(1);
     }
 
     .theme-card {
@@ -211,6 +241,8 @@
 <body class="antialiased selection:bg-red-900/60 selection:text-white">
   <div class="bg-atmosphere"></div>
   <div class="moon-disc" aria-hidden="true"></div>
+  <img class="amygdala-shadow" src="assets/amygdala-veil.png" alt="" aria-hidden="true" />
+
 
   <!-- Header fisso -->
   <header class="sticky top-0 z-40 border-b border-gold/20 bg-[#070a10]/85 backdrop-blur-md">
@@ -240,8 +272,8 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
-          <span class="hidden sm:inline">Glossario &amp; Oggetti</span>
-          <span class="sm:hidden">Glossario</span>
+          <span class="hidden sm:inline">Note &amp; Dialoghi</span>
+          <span class="sm:hidden">Fonti</span>
         </button>
 
         <!-- Toggle Intuizione / Luna Rossa -->
@@ -401,18 +433,25 @@
     </div>
   </div>
 
-  <!-- Modale Glossario / Oggetti chiave -->
+  <!-- Modale Fonti della Lore -->
   <div id="glossaryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="theme-card rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col border border-gold/40 shadow-2xl relative overflow-hidden">
       <div class="p-5 border-b border-gold/20 flex items-center justify-between bg-black/35">
         <div>
-          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Glossario &amp; Oggetti Chiave</h3>
-          <p class="text-xs text-slate-400">Descrizioni testuali raccolte fino a Rom e alla Frontiera dell'Incubo.</p>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Fonti della Lore</h3>
+          <p class="text-xs text-slate-400">Note e messaggi raccolti durante il viaggio.</p>
         </div>
         <button id="closeGlossaryModal" class="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/10 transition">✕</button>
       </div>
-      <div class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4" id="glossaryGrid">
+      <div class="px-5 pt-4 flex gap-2 border-b border-gold/15" role="tablist" aria-label="Categorie delle fonti">
+        <button id="sourceNotesTab" type="button" role="tab" aria-selected="true" class="source-tab px-3 py-2 text-sm rounded-t-lg border border-gold/30 bg-gold/10 text-gold">Note e messaggi</button>
+        <button id="sourceDialoguesTab" type="button" role="tab" aria-selected="false" class="source-tab px-3 py-2 text-sm rounded-t-lg border border-transparent text-slate-400 hover:text-white">Dialoghi</button>
+      </div>
+      <div id="sourceNotesPanel" role="tabpanel" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
         <!-- Popolato da JS -->
+      </div>
+      <div id="sourceDialoguesPanel" role="tabpanel" class="hidden p-5 overflow-y-auto">
+        <p class="text-sm text-slate-400 text-center py-8">Sezione Dialoghi predisposta. I dialoghi verranno aggiunti in seguito.</p>
       </div>
     </div>
   </div>
@@ -592,7 +631,7 @@
         badge: 'Post-Rom',
         title: 'Presentazione di Yahar’gul (Villaggio Invisibile)',
         desc: 'Ritorno al Villaggio Invisibile svelato dopo la caduta del velo di Rom, con l’atmosfera cambiata.',
-        facts: 'Con la caduta del velo le Amygdala diventano visibili aggrappate agli edifici di Cathedral Ward e Yahar’gul.'
+        facts: 'Con la caduta del velo le Amygdala diventano visibili aggrappate agli edifici di Cathedral Ward e Yahar’gul. Alle porte della città molti abitanti non rispondono più; altri appaiono sconvolti o fuori di sé. Anche i rifugiati della Cappella di Oedon iniziano a comportarsi in modo insolito.'
       },
       {
         step: 12,
@@ -658,6 +697,42 @@
         role: 'Viaggiatore dell’Incubo',
         location: 'Edificio Aula Magna',
         desc: 'Creatura con testa umana e corpo da ragno che ci dona la Tonsilla di pietra. Venera Amygdala come una divinità e attira i viaggiatori nella Frontiera dell’Incubo.'
+      },
+      {
+        name: 'Arianna',
+        role: 'Prostituta di Yharnam',
+        location: 'Cathedral Ward',
+        desc: 'Prostituta incontrata nella sua casa nel Cathedral Ward. Quando la caccia si fa più pericolosa, chiede al cacciatore se conosce un luogo sicuro e offre il proprio sangue in segno di gratitudine. In questa partita, il giocatore ha deciso di mandarla alla Cappella di Oedon.'
+      },
+      {
+        name: 'Adella',
+        role: 'Suora della Chiesa della Cura',
+        location: 'Prigione Ipogea',
+        desc: 'Suora della Chiesa della Cura, trovata terrorizzata nella Prigione Ipogea dopo essere stata catturata. Rassicurata dal cacciatore, racconta di essere stata rapita per strada e chiede un luogo dove rifugiarsi. In questa partita, il giocatore ha deciso di mandarla alla Cappella di Oedon.'
+      },
+      {
+        name: 'La Vecchia',
+        role: 'Abitante di Yharnam',
+        location: 'Yharnam Centrale',
+        desc: 'Anziana abitante di Yharnam, inizialmente ostile e pronta ad attribuire al cacciatore le sue disgrazie. Se accetta di cercare riparo, al Cathedral Ward finisce per scambiare il cacciatore per una persona cara e gli consegna sedativi. In questa partita, il giocatore ha deciso di mandarla alla Cappella di Oedon.'
+      },
+      {
+        name: 'Uomo Scettico',
+        role: 'Abitante di Yharnam',
+        location: 'Cathedral Ward',
+        desc: 'Abitante di Yharnam incontrato alla finestra, diffidente verso gli estranei e poco convinto delle indicazioni del cacciatore. In questa partita, il giocatore lo ha indirizzato alla Clinica di Iosefka.'
+      },
+      {
+        name: 'Mendicante Sospetto',
+        role: 'Sopravvissuto dei Boschi Proibiti',
+        location: 'Boschi Proibiti',
+        desc: 'Uomo bendato incontrato nei Boschi Proibiti mentre si nutre di un cadavere, coperto di sangue e spaventato dalla caccia. Riconosce nel cacciatore una persona apparentemente normale e chiede se conosce un luogo sicuro; in questa partita, il giocatore lo ha indirizzato alla Clinica di Iosefka.'
+      },
+      {
+        name: 'Valtr',
+        role: 'Maestro della Lega',
+        location: 'Boschi Proibiti',
+        desc: 'Cacciatore incontrato nella cappella dei Boschi Proibiti, vestito da agente e con un elmo a forma di secchio. Si presenta come Maestro della Lega, invita il cacciatore a unirsi e lo esorta a dare la caccia alle belve e ai parassiti.'
       }
     ];
 
@@ -712,64 +787,104 @@
         tag: 'Incubo',
         q: 'Le navi naufragate nella Frontiera dell’Incubo',
         hint: 'Osservando oltre le scogliere della Frontiera si distinguono gli alberi maestri di numerose navi naufragate. A chi appartengono e cosa si cela sotto la foschia?'
+      },
+      {
+        tag: 'Sangue Antico & Chiesa',
+        q: 'Che cosa significa il monito «Temi il Sangue Antico» attribuito a Laurence?',
+        hint: 'Il Ciondolo d’Oro collega l’adagio a Laurence e alla Chiesa della Cura. Che cosa sappiamo finora del Sangue Antico, e perché il monito resta significativo?'
+      },
+      {
+        tag: 'Morte & Bestialità',
+        q: 'Perché a Yharnam incontriamo creature che sembrano non morte?',
+        hint: 'Paarl appare immobile come un cadavere e nelle fogne si incontrano esseri simili a resti rianimati. Sono davvero non morti, o ci sono altre spiegazioni compatibili con il mondo di Bloodborne?'
+      },
+      {
+        tag: 'Sangue & Calici',
+        q: 'Il sangue rituale dei Calici è lo stesso sangue usato a Yharnam?',
+        hint: 'Nei Calici si incontrano sangue rituale e belve; a Yharnam il sangue è legato alle trasfusioni e al Flagello. Le fonti raccolte finora chiariscono il rapporto tra questi fenomeni?'
+      },
+      {
+        tag: 'Corpo umano & Amygdala',
+        q: 'Che cos’è l’amigdala nel cervello umano?',
+        hint: 'È una coppia di strutture nel lobo temporale, coinvolte nell’elaborazione delle emozioni e della memoria. Il nome della struttura anatomica e quello della creatura di Yharnam indicano davvero un legame, o è solo una somiglianza?'
       }
     ];
 
-    const glossaryData = [
+    const notesData = [
       {
-        name: 'Runa Occhio (Eye)',
-        type: 'Runa di Caryll (Maestro Willem)',
-        text: '«Una runa di Caryll che trascrive suoni disumani... simboleggia "Occhio", una trascrizione della percezione più profonda dei Grandi Esseri, che aumenta la scoperta di oggetti.»'
+        name: 'Appunto manoscritto',
+        type: 'Clinica di Iosefka · Inizio',
+        text: '«Cerca il Sangue Pallido per trascendere la caccia.»'
       },
       {
-        name: 'Osso del Vecchio Cacciatore',
-        type: 'Reliquia (Officina Abbandonata)',
-        text: 'Ritrovato nell’Officina Abbandonata nel mondo reale, richiama la memoria dei primi cacciatori legati all’antica Officina.'
+        name: 'Il Sogno del Cacciatore',
+        type: 'Sogno del Cacciatore · Banco da lavoro',
+        text: '«Per fuggire da questo terribile Sogno del Cacciatore, ferma la fonte della piaga delle belve che si diffonde, affinché la notte non duri per sempre.»'
       },
       {
-        name: 'Rune Lago e Mare profondo',
-        type: 'Rune di Caryll',
-        text: 'Trascrizioni dei suoni inumani dei Grandi Esseri. Definiscono le distese d’acqua «un baluardo e un augure della straordinaria verità», legando l’acqua al sonno e alla protezione dalla follia.'
+        name: 'La notte in cui bruciò Vecchia Yharnam',
+        type: 'Yharnam Centrale · Casa presso il grande ponte',
+        text: '«Quando iniziò la caccia, la Chiesa della Cura ci abbandonò, sbarrando il grande ponte verso il Quartiere della Cattedrale, mentre Vecchia Yharnam bruciava quella notte di luna.»'
       },
       {
-        name: 'Conoscenza del folle',
-        type: 'Intuizione (Insight)',
-        text: 'Primo oggetto che nomina i Grandi Esseri: «Il teschio di un folle, toccato dalla saggezza dei Grandi Esseri. Entrare in contatto con le conoscenze straordinarie è una benedizione: anche se conduce alla follia...»'
+        name: 'Un avvertimento all’ingresso',
+        type: 'Vecchia Yharnam · Lampada',
+        text: '«Questa città è stata abbandonata da tempo. I cacciatori non sono i benvenuti qui.»'
       },
       {
-        name: 'Saggezza del Grande Essere',
-        type: 'Intuizione (Insight)',
-        text: '«Frammenti dell’antica saggezza dei Grandi Esseri, creature che possono essere descritte come divinità.» Riporta la frase di Willem: «Abbiamo bisogno di più occhi.»'
+        name: 'Il Calice nella valle',
+        type: 'Vecchia Yharnam · Nota ambientale',
+        text: '«Si dice che un Calice Sacro sia custodito a Vecchia Yharnam, adagiato nella valle.»'
       },
       {
-        name: 'Terzo Cordone Ombelicale',
-        type: 'Reliquia (Officina / Iosefka)',
-        text: 'Noto anche come Cordone dell’Occhio. «Ogni Grande Essere perde il proprio figlio e poi brama un sostituto.» Quello dell’Officina ha concepito il Sogno tramite la luna pallida; Willem lo cercava per rivestire il cervello di occhi.'
+        name: 'La luna rossa e il destino di Vecchia Yharnam',
+        type: 'Vecchia Yharnam · Nota ambientale',
+        text: '«La luna rossa è bassa e le belve dominano le strade. Non ci resta altra scelta che bruciare tutto riducendolo in cenere?»'
       },
       {
-        name: 'Ciondolo d’Oro',
-        type: 'Oggetto Chiave (Amelia)',
-        text: 'Trasmesso dai vicari a capo della Chiesa della Cura per ricordare il proverbio ammonitore di Willem («Temi il Sangue Antico»). Funge da parola d’ordine per il cancello verso Byrgenwerth.'
+        name: 'Il monito di Byrgenwerth',
+        type: 'Byrgenwerth · Piano superiore',
+        text: '«Quando la luna rossa è bassa, il confine tra uomo e bestia è sfumato. E quando i Grandi Esseri scenderanno, un grembo sarà benedetto con un bambino.»'
       },
       {
-        name: 'Proiettili di mercurio',
-        type: 'Equipaggiamento Cacciatore',
-        text: '«I normali proiettili non hanno effetto sulle belve: devono essere impiegati i proiettili di mercurio, uniti al sangue di chi impugna l’arma.»'
+        name: 'La parola d’ordine',
+        type: 'Passaggio verso i Boschi Proibiti',
+        text: '«Un guardiano di Byrgenwerth protegge il cancello con una parola d’ordine: il sacro adagio della Grande Cattedrale.»'
       },
       {
-        name: 'Tonsilla di pietra',
-        type: 'Oggetto Chiave (Patches)',
-        text: 'Una roccia deforme con un reticolo descritta come dotata di una strana forza gravitazionale. Consegnata da Patches il Ragno, permette di essere trasportati all’Edificio Aula Magna.'
+        name: 'Il monito inciso sull’altare',
+        type: 'Grande Cattedrale · Altare',
+        text: '«Erede del rituale del sangue, dispensatore della ministrazione. Poni la mano sul sacro velo dell’altare e imprimi sulla tua carne l’adagio di Maestro Laurence.»'
       },
       {
-        name: 'Calice di Loran cadente',
-        type: 'Calice (Amygdala)',
-        text: 'Ottenuto sconfiggendo Amygdala nella Frontiera dell’Incubo. Rivela che Loran era una terra tragica divorata dalle sabbie e colpita dallo stesso Flagello delle Belve di Yharnam.'
+        name: 'Il ragno di Byrgenwerth',
+        type: 'Cappella di Oedon · Piano inferiore',
+        text: '«Il ragno di Byrgenwerth nasconde ogni rituale e impedisce al nostro signore scomparso di ricongiungersi con noi. È terribile. La mia testa non riesce a smettere di tremare.»'
       },
       {
-        name: 'Osso del Vecchio Cacciatore',
-        type: 'Ritrovamento (Officina Abbandonata)',
-        text: 'Trovato nell’Officina Abbandonata sotto Cathedral Ward, l’equivalente reale e polveroso del Sogno del Cacciatore.'
+        name: 'I rituali che richiamano la luna',
+        type: 'Prigione Ipogea · Cella',
+        text: '«I folli lavorano di nascosto a rituali per richiamare la luna. Scopri i loro segreti.»'
+      },
+      {
+        name: 'Il neonato dei rituali da incubo',
+        type: 'Prigione Ipogea · Vicino alla lampada',
+        text: '«I rituali dell’incubo bramano un neonato. Trovane uno e metti a tacere il suo pianto straziante.»'
+      },
+      {
+        name: 'Il ragno e la verità',
+        type: 'Byrgenwerth · Nota ambientale',
+        text: '«Il ragno nasconde ogni sorta di rituali, senza rivelare nulla: la vera illuminazione non deve essere condivisa.»'
+      },
+      {
+        name: 'Il cielo pallido',
+        type: 'Villaggio Invisibile · Dopo Rom',
+        text: '«Ecco! Un cielo di Sangue Pallido!»'
+      },
+      {
+        name: 'Il cielo e il cosmo',
+        type: 'Quartiere della Cattedrale Superiore · Messaggio',
+        text: '«Il cielo e il cosmo sono una cosa sola.»'
       }
     ];
 
@@ -945,9 +1060,9 @@
       `).join('');
     }
 
-    function renderGlossary() {
-      const grid = document.getElementById('glossaryGrid');
-      grid.innerHTML = glossaryData.map(g => `
+    function renderNotes() {
+      const grid = document.getElementById('sourceNotesPanel');
+      grid.innerHTML = notesData.map(g => `
         <div class="p-4 rounded-xl bg-black/40 border border-gold/20">
           <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">${g.type}</span>
           <h4 class="font-serif text-base font-bold text-white mt-1 mb-1.5">${g.name}</h4>
@@ -966,7 +1081,7 @@
       renderNPCs();
       renderCertainties();
       renderQuestions();
-      renderGlossary();
+      renderNotes();
 
       // Switch Tab
       const navBtns = document.querySelectorAll('.nav-btn');
@@ -1042,6 +1157,26 @@
         glossaryModal.classList.add('hidden');
         glossaryModal.classList.remove('flex');
       });
+      const notesTab = document.getElementById('sourceNotesTab');
+      const dialoguesTab = document.getElementById('sourceDialoguesTab');
+      const notesPanel = document.getElementById('sourceNotesPanel');
+      const dialoguesPanel = document.getElementById('sourceDialoguesPanel');
+      function showSourcePanel(showNotes) {
+        notesPanel.classList.toggle('hidden', !showNotes);
+        dialoguesPanel.classList.toggle('hidden', showNotes);
+        notesTab.setAttribute('aria-selected', String(showNotes));
+        dialoguesTab.setAttribute('aria-selected', String(!showNotes));
+        notesTab.classList.toggle('bg-gold/10', showNotes);
+        notesTab.classList.toggle('text-gold', showNotes);
+        notesTab.classList.toggle('border-gold/30', showNotes);
+        notesTab.classList.toggle('text-slate-400', !showNotes);
+        dialoguesTab.classList.toggle('bg-gold/10', !showNotes);
+        dialoguesTab.classList.toggle('text-gold', !showNotes);
+        dialoguesTab.classList.toggle('border-gold/30', !showNotes);
+        dialoguesTab.classList.toggle('text-slate-400', showNotes);
+      }
+      notesTab.addEventListener('click', () => showSourcePanel(true));
+      dialoguesTab.addEventListener('click', () => showSourcePanel(false));
       glossaryModal.addEventListener('click', (e) => {
         if (e.target === glossaryModal) {
           glossaryModal.classList.add('hidden');
