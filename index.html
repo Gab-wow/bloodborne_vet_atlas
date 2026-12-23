@@ -451,7 +451,20 @@
         <!-- Popolato da JS -->
       </div>
       <div id="sourceDialoguesPanel" role="tabpanel" class="hidden p-5 overflow-y-auto">
-        <p class="text-sm text-slate-400 text-center py-8">Sezione Dialoghi predisposta. I dialoghi verranno aggiunti in seguito.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          <label class="text-xs text-slate-400">Personaggio
+            <select id="dialogueCharacterFilter" class="mt-1 block w-full rounded-lg border border-gold/20 bg-black/50 px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold/50">
+              <option value="all">Tutti i personaggi</option>
+            </select>
+          </label>
+          <label class="text-xs text-slate-400">Tema
+            <select id="dialogueThemeFilter" class="mt-1 block w-full rounded-lg border border-gold/20 bg-black/50 px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-gold/50">
+              <option value="all">Tutti i temi</option>
+            </select>
+          </label>
+        </div>
+        <p id="dialogueResultsCount" class="text-[11px] text-slate-500 mb-3"></p>
+        <div id="dialoguesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
       </div>
     </div>
   </div>
@@ -888,6 +901,170 @@
       }
     ];
 
+    const dialoguesData = [
+      {
+        character: 'Ministro del Sangue',
+        location: 'Clinica di Iosefka · Trasfusione iniziale',
+        theme: 'Sangue Pallido',
+        text: '«Oh, sì... Il Sanguesmunto... Bene, hai raggiunto il luogo giusto... Yharnam è la sede dell’infusione del sangue. Tu devi solo svelare il suo mistero. Ma da dove può partire chi ignora tutto, come te? Calma. Quando avrai un po’ di sangue di Yharnam... Prima, però, dovrai siglare un contratto.»',
+        source: 'Trascrizione italiana riportata da Wikiquote; apertura del gioco.'
+      },
+      {
+        character: 'Maestro Willem',
+        location: 'Grande Cattedrale · Ricordo dell’altare',
+        theme: 'Sangue Antico',
+        text: '«Siamo nati dal sangue, resi uomini dal sangue, annientati dal sangue. I nostri occhi non si sono ancora aperti... Temi il Sangue Antico.»',
+        source: 'Traduzione italiana documentata per la battuta sul sangue; resa letterale delle frasi successive. Ricordo alla Grande Cattedrale.'
+      },
+      {
+        character: 'Automa',
+        location: 'Sogno del Cacciatore',
+        theme: 'Grandi Esseri',
+        text: '«I cacciatori mi hanno detto della Chiesa, degli Dei, del loro amore. Ma... gli Dei amano le loro creazioni?»',
+        source: 'Wikiquote italiano.'
+      },
+      {
+        character: 'Automa',
+        location: 'Sogno del Cacciatore',
+        theme: 'Cacciatori',
+        text: '«Col tempo, innumerevoli cacciatori hanno visitato questo Sogno.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference.'
+      },
+      {
+        character: 'Gehrman',
+        location: 'Sogno del Cacciatore · Primo incontro',
+        theme: 'Caccia',
+        text: '«Ah, devi essere il nuovo cacciatore. Benvenuto nel Sogno del Cacciatore. Per ora sarà casa tua. Io sono Gehrman, amico dei cacciatori. Sarai sicuramente confuso, ma non pensarci troppo. Esci e uccidi qualche belva. Ti farà bene. Sai, è quello che fanno i cacciatori.»',
+        source: 'Traduzione dall’inglese; dialogo iniziale verificato sulla Dialogue Reference.'
+      },
+      {
+        character: 'Gehrman',
+        location: 'Sogno del Cacciatore · Dialogo segreto',
+        theme: 'Sangue Pallido',
+        text: '«Laurence… perché ci metti tanto? Sono diventato troppo vecchio, temo di essere ormai poco utile…»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; battuta segreta udita durante la partita.'
+      },
+      {
+        character: 'Gehrman',
+        location: 'Sogno del Cacciatore · Officina',
+        theme: 'Cacciatori',
+        text: '«Un tempo questo era un rifugio sicuro per i cacciatori. Un’officina dove usavano il sangue per potenziare le armi e il corpo. Non abbiamo più tanti strumenti come allora, ma… sentiti libero di usare ciò che trovi. Anche la bambola, se lo desideri…»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference.'
+      },
+      {
+        character: 'Gehrman',
+        location: 'Sogno del Cacciatore · Consiglio per la caccia',
+        theme: 'Calici',
+        text: '«La luna è vicina. Stanotte la caccia sarà lunga. Se le belve incombono e minacciano di schiacciarti lo spirito, cerca un Calice Sacro, come hanno fatto tutti i cacciatori prima di te. Un Calice Sacro rivelerà la tomba degli dèi… dove i cacciatori prendono parte alla comunione…»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference.'
+      },
+      {
+        character: 'Gehrman',
+        location: 'Sogno del Cacciatore · Dopo la caduta del velo',
+        theme: 'Chiesa della Cura',
+        text: '«La Chiesa della Cura e i suoi Ministri del Sangue… un tempo erano i protettori dei cacciatori, ai tempi del cacciatore Ludwig. Lavoravano e forgiavano armi nella loro officina particolare. Oggi la maggior parte dei ministri non ricorda i cacciatori, ma possono offrirti molto. Perciò, ascolta il messaggio dei tuoi predecessori. Sali alla Cappella di Oedon.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; dialogo disponibile dopo la caduta del velo.'
+      },
+      {
+        character: 'Gilbert',
+        location: 'Yharnam Centrale · Finestra',
+        theme: 'Sangue Pallido',
+        text: '«A est di Yharnam, dall’altra parte della valle, troverai il Quartiere della Cattedrale. Nel profondo si trova l’antica cattedrale principale, che si dice sia la fonte del sangue. Non ho mai sentito parlare del Sangue Pallido, ma… se ha a che fare con tipi di sangue particolari, quella è la tua pista migliore.»',
+        source: 'Traduzione dall’inglese; dialogo verificato sulla Dialogue Reference.'
+      },
+      {
+        character: 'Vicario Amelia',
+        location: 'Grande Cattedrale · Interazione con l’altare',
+        theme: 'Sangue Antico',
+        text: '«Cerca il Sangue Antico. Preghiamo, desideriamolo. Prendiamo parte alla comunione. Nutriamoci del Sangue Antico. La sete di sangue ci placa e lenisce le nostre paure. Cerca il Sangue Antico. Ma guardati dalla fragilità degli uomini: la loro volontà è debole, le loro menti acerbe. Le empie belve offriranno nettare e attireranno gli ignavi negli abissi. Guardati dalla fragilità degli uomini. La loro volontà è debole, le loro menti acerbe. Senza la paura, la morte non sarebbe pianta.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; sermone recitato da Amelia presso l’altare.'
+      },
+      {
+        character: 'Voce dell’Incubo',
+        location: 'Ingresso al DLC · Dopo essere afferrati dall’Amygdala',
+        theme: 'Incubo del Cacciatore',
+        text: '«Maledetti i mostri, e anche i loro figli… e i figli dei loro figli, per sempre.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; voce udita durante il rapimento che conduce all’Incubo del Cacciatore.'
+      },
+      {
+        character: 'Eileen',
+        location: 'Yharnam Centrale · Primo incontro',
+        theme: 'Caccia',
+        text: '«Un cacciatore, eh? E per giunta uno straniero? Che guaio ti è capitato. E proprio stanotte. Preparati al peggio: non è rimasto nessun essere umano. Ormai sono tutti belve affamate di carne.»',
+        source: 'Traduzione dall’inglese; dialogo ordinario iniziale verificato sulla Dialogue Reference.'
+      },
+      {
+        character: 'Eileen',
+        location: 'Yharnam Centrale · Dialogo successivo',
+        theme: 'Caccia',
+        text: '«Un cacciatore deve cacciare.»',
+        source: 'Traduzione dall’inglese; battuta ordinaria verificata sulla Dialogue Reference.'
+      },
+      {
+        character: 'Alfred',
+        location: 'Quartiere della Cattedrale · Primo incontro',
+        theme: 'Cainhurst',
+        text: '«Sei un cacciatore di belve, vero? Lo sapevo. Anch’io ho cominciato così. Perdonami, puoi chiamarmi Alfred. Sono un allievo del Maestro Logarius e caccio i Vilesangue. Le nostre prede forse sono diverse, ma siamo entrambi cacciatori. Perché non collaboriamo e ci scambiamo ciò che abbiamo imparato?»',
+        source: 'Traduzione dall’inglese; dialogo ordinario verificato sulla Dialogue Reference.'
+      },
+      {
+        character: 'Alfred',
+        location: 'Quartiere della Cattedrale · Spiegazione sulla Chiesa',
+        theme: 'Chiesa della Cura',
+        text: '«Come sai, la Chiesa della Cura è la fonte della guarigione tramite il sangue. Io sono solo un semplice cacciatore e conosco poco i meccanismi dell’istituzione. Ho sentito però che il mezzo sacro della guarigione tramite il sangue è venerato nella cattedrale principale. Nella parte più alta del Quartiere della Cattedrale risiedono i consiglieri dell’antica Chiesa. Se cerchi la guarigione tramite il sangue e la Chiesa è disposta ad aiutarti, dovresti andare da loro.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; dialogo ordinario di Alfred.'
+      },
+      {
+        character: 'Alfred',
+        location: 'Quartiere della Cattedrale · Spiegazione su Byrgenwerth',
+        theme: 'Byrgenwerth',
+        text: '«Byrgenwerth è un antico luogo di studio. Ogni cacciatore dovrebbe conoscere le tombe degli dei scavate sotto Yharnam. Un tempo, alcuni giovani studiosi di Byrgenwerth trovarono un mezzo sacro nel profondo delle tombe. Da lì nacquero la Chiesa della Cura e la guarigione tramite il sangue: in questo senso, tutto ciò che è sacro a Yharnam riconduce a Byrgenwerth. Oggi il collegio è abbandonato e in rovina, nascosto nel fitto della foresta. La Chiesa della Cura lo ha dichiarato territorio proibito. Non sappiamo quanti studiosi siano ancora in vita, ma solo loro conoscono la parola d’ordine per oltrepassare il cancello.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; dialogo ordinario di Alfred.'
+      },
+      {
+        character: 'Alfred',
+        location: 'Quartiere della Cattedrale · Racconto su Cainhurst',
+        theme: 'Cainhurst',
+        text: '«Ah, c’è una cosa che voglio raccontarti, un insegnamento del venerabile Maestro Logarius. Un tempo uno studioso tradì i suoi compagni di Byrgenwerth e portò sangue proibito al Castello di Cainhurst. Fu lì che nacquero i primi Vilesangue, creature empie che minacciano la purezza della guarigione tramite il sangue della Chiesa. La loro sovrana è ancora viva. Per onorare la volontà del mio maestro, cerco la strada per il Castello di Cainhurst.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; testimonianza di Alfred, prima dell’arrivo al castello.'
+      },
+      {
+        character: 'Alfred',
+        location: 'Quartiere della Cattedrale · Sul Maestro Logarius',
+        theme: 'Cainhurst',
+        text: '«Sono tempi tragici… che il Maestro Logarius sia stato abbandonato nel dominio maledetto dei Vilesangue. Devo liberarlo, affinché possa essere onorato come martire.»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; dialogo ordinario di Alfred, prima dell’arrivo al castello.'
+      },
+      {
+        character: 'Djura',
+        location: 'Vecchia Yharnam · Torre',
+        theme: 'Belve & caccia',
+        text: '«Ehi, cacciatore. Non hai visto l’avvertimento? Torna subito indietro. Vecchia Yharnam, bruciata e abbandonata dagli uomini, ora è abitata soltanto da belve. Non fanno del male a chi vive lassù. Torna indietro... oppure sarà il cacciatore ad affrontare la caccia.»',
+        source: 'Traduzione dall’inglese; avvertimento verificato sulla Dialogue Reference.'
+      },
+      {
+        character: 'Djura',
+        location: 'Vecchia Yharnam · Quando uccide il giocatore',
+        theme: 'Sogno del Cacciatore',
+        text: '«Immagino che tu sogni ancora? Beh, la prossima volta che sognerai, rifletti… sulla caccia e sul suo scopo…»',
+        source: 'Traduzione nostra dal copione inglese della Dialogue Reference; battuta condizionale pronunciata quando Djura uccide il giocatore.'
+      },
+      {
+        character: 'Adella',
+        location: 'Prigione Ipogea · Cella',
+        theme: 'Chiesa della Cura',
+        text: '«Oh, dèi misericordiosi, aiutatemi... In nome della Chiesa della Cura, liberateci da questo terribile sogno...»',
+        source: 'Traduzione dall’inglese; dialogo verificato sulla Dialogue Reference.'
+      },
+      {
+        character: 'Valtr',
+        location: 'Boschi Proibiti · Cappella della Lega',
+        theme: 'Caccia',
+        text: '«Ah, una faccia nuova? E anche un cacciatore esperto, a quanto pare. Sono Valtr, Maestro della Lega. I membri della Lega ripuliscono le strade da tutto il sudiciume che si è sparso durante la caccia. Come dovrebbe fare ogni cacciatore che si rispetti, no?»',
+        source: 'Traduzione dall’inglese; dialogo ordinario verificato sulla Dialogue Reference.'
+      },
+    ];
+
     // =========================================================================
     // RENDERING DINAMICO
     // =========================================================================
@@ -1071,6 +1248,40 @@
       `).join('');
     }
 
+    function renderDialogues(character = 'all', theme = 'all') {
+      const grid = document.getElementById('dialoguesGrid');
+      const filtered = dialoguesData.filter(item =>
+        (character === 'all' || item.character === character) &&
+        (theme === 'all' || item.theme === theme)
+      );
+      document.getElementById('dialogueResultsCount').textContent = `${filtered.length} dialoghi`;
+      grid.innerHTML = filtered.map(item => `
+        <article class="p-4 rounded-xl bg-black/40 border border-gold/20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">${item.character}</span>
+            <span class="text-[10px] text-slate-400">${item.theme}</span>
+          </div>
+          <p class="text-sm text-slate-200 leading-relaxed">${item.text}</p>
+          <p class="mt-3 text-[11px] text-slate-500">${item.location}</p>
+          <p class="mt-1 text-[10px] text-slate-600">Fonte: ${item.source}</p>
+        </article>
+      `).join('') || '<p class="col-span-full text-sm text-slate-400 text-center py-8">Nessun dialogo corrisponde ai filtri scelti.</p>';
+    }
+
+    function populateDialogueFilters() {
+      const characterSelect = document.getElementById('dialogueCharacterFilter');
+      const themeSelect = document.getElementById('dialogueThemeFilter');
+      [...new Set(dialoguesData.map(item => item.character))].sort().forEach(character => {
+        characterSelect.add(new Option(character, character));
+      });
+      [...new Set(dialoguesData.map(item => item.theme))].sort().forEach(theme => {
+        themeSelect.add(new Option(theme, theme));
+      });
+      characterSelect.addEventListener('change', () => renderDialogues(characterSelect.value, themeSelect.value));
+      themeSelect.addEventListener('change', () => renderDialogues(characterSelect.value, themeSelect.value));
+      renderDialogues();
+    }
+
     // =========================================================================
     // INTERAZIONI & NAVIGAZIONE
     // =========================================================================
@@ -1082,6 +1293,7 @@
       renderCertainties();
       renderQuestions();
       renderNotes();
+      populateDialogueFilters();
 
       // Switch Tab
       const navBtns = document.querySelectorAll('.nav-btn');
