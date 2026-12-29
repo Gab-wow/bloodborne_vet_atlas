@@ -1,0 +1,27 @@
+name: Atlas checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, ai-development]
+
+permissions:
+  contents: read
+
+jobs:
+  browser-smoke:
+    name: Browser smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install chromium --with-deps
+      - name: Run browser checks
+        run: npm test
